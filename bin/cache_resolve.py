@@ -5,13 +5,9 @@ Resolve which reference caches are usable for the current clustering configurati
 
 Two cache locations can be supplied:
 
-1. --ro-cache-root (optional): admin-managed, read-only. Prioritised.
-2. --user-cache-root (required): user-managed, read + write. Fallback for anything 
-   not found in 1.
-
-Each may be either a cache root (a database- and configuration-specific
-subdirectory is derived) or an already database- and configuration-specific
-cache directory.
+1. --ro-cache-root (optional): admin-managed, read-only.
+2. --user-cache-root (required): user-managed, read + write. Prioritised. Fallback
+    for anything not found in 1.
 
 Behaviour:
   * The read-only cache is only used if its metadata.json exists and matches the
@@ -22,9 +18,8 @@ Behaviour:
     If its metadata does not match the requested configuration, or it cannot be
     accessed or written, the script exits with an error rather than creating an
     alternative directory.
-  * Downstream lookups should search `read_cache_dirs` in order (read-only cache
-    first, then user cache) and write any newly clustered species to
-    `write_cache_dir`.
+  * Downstream lookups should search `read_cache_dirs` in order (user cache, 
+    then read-only cache) and write any newly clustered species to user cache.
 
 
 Expected layout example (same for both caches). Caches are organised by database
@@ -69,8 +64,8 @@ from pathlib import Path
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Resolve read-only and user reference caches for this configuration.")
-    parser.add_argument("--ro-cache-root", type=Path, default=None, help="Optional admin-managed, read-only cache root or database- and configuration-specific cache directory. Checked first.")
-    parser.add_argument("--user-cache-root", type=Path, required=True, help="User cache root or database- and configuration-specific cache directory with read and write access.")
+    parser.add_argument("--ro-cache-root", type=Path, default=None, help="Optional admin-managed, read-only cache root or database- and configuration-specific cache directory.")
+    parser.add_argument("--user-cache-root", type=Path, required=True, help="User cache root or database- and configuration-specific cache directory with read and write access. Prioritised over --ro_cache_root.")
     parser.add_argument("--cluster-method", required=True, help="Clustering methodology in the format <distance_type>-<algorithm>.")
     parser.add_argument("--representatives", type=int, required=True, help="Representative cap for this run.")
     parser.add_argument("--db", type=str, required=True, help="Identifier of the database from which the genomes were selected.")
@@ -246,10 +241,10 @@ def main():
 
     # admin-managed read-only cache takes priority over the user's cache, so comes first
     read_cache_dirs = []
-    if ro_cache_dir is not None:
-        read_cache_dirs.append(str(ro_cache_dir))
     if user_matched:
         read_cache_dirs.append(str(user_cache_dir))
+    if ro_cache_dir is not None:
+        read_cache_dirs.append(str(ro_cache_dir))
 
     payload = {
         "use_existing_cache": bool(read_cache_dirs),

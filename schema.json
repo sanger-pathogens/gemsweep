@@ -44,11 +44,11 @@
     "Cache Autoselection options": {
       "cache_dir": {
         "default": "null",
-        "help_text": "Path to an existing cache directory for autoselect mode, or the location at which to create one. Existing entries will be used for detected speices if the configuration matches. Entries will be added for detected species lacking already cached references."
+        "help_text": "Path to an existing cache directory for autoselect mode, or the location at which to create one. Existing entries will be used for detected speices if the configuration matches. Entries will be added for detected species lacking already cached references. Prioritised over --read_only_cache_dir."
       },
       "read_only_cache_dir": {
         "default": "null",
-        "help_text": "Optional additional path to a cache directory for autoselect mode. New entries will not be written, but existing entries for detected species will be used."
+        "help_text": "Optional additional path to a cache directory for autoselect mode. New entries will not be written, but existing entries for detected species will be used where not available in --cache_dir."
       }
     },
     "PopPUNK options": {

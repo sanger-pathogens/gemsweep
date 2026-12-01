@@ -329,10 +329,10 @@ mkdir mGEMs_bins_manifest
 
 **Autoselect Cache options**
 
-| Option                  | Type   | Default | Description                                                                                                                                                                                                                                                     |
-| ----------------------- | ------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--cache_dir`           | `path` | `null`  | Path to an existing cache directory for autoselect mode, or the location at which to create one. Existing entries will be used for detected speices if the configuration matches. Entries will be added for detected species lacking already cached references. |
-| `--read_only_cache_dir` | `path` | `null`  | Optional additional path to a cache directory for autoselect mode. New entries will not be written, but existing entries for detected species will be used.                                                                                                     |
+| Option                  | Type   | Default | Description                                                                                                                                                                                                                                                                                                   |
+| ----------------------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--cache_dir`           | `path` | `null`  | Path to an existing cache directory for autoselect mode, or the location at which to create one. Existing entries will be used for detected speices if the configuration matches. Entries will be added for detected species lacking already cached references. Prioritised over the `--read_only_cache_dir`. |
+| `--read_only_cache_dir` | `path` | `null`  | Optional additional path to a cache directory for autoselect mode. New entries will not be written, but existing entries for detected species will be used where not available in the `--cache_dir`.                                                                                                          |
 
 ### Advanced usage
 

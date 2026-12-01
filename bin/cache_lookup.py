@@ -2,8 +2,8 @@
 
 """
 Read cache_config.json, check use_existing_cache, and search each directory in
-read_cache_dirs (in order, so the admin-managed read-only cache takes priority
-over the user cache) for species/<species_id>/ cache entries.
+read_cache_dirs (in order, so the user-managed cache takes priority over the
+admin-managed read-only cache for species/<species_id>/ cache entries.
 
 Emit cache_hits.tsv for the first directory in which references.txt, groups.txt
 and <species>_reference_clusters.csv all exist; otherwise emit cache_miss.tsv so
