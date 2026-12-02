@@ -64,7 +64,7 @@ def find_cache_entry(read_cache_dirs: list[str], species: str):
         try:
             present = [f.is_file() for f in files]
         except OSError as exc:
-            warn(f"Cannot access {species_dir}: {exc}; trying next cache.")
+            warn(f"Cannot access complete set of files in {species_dir}: {exc}; trying next cache.")
             continue
 
         if all(present):
