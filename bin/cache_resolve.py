@@ -68,7 +68,7 @@ def parse_args():
     parser.add_argument("--ro-cache-root", type=Path, default=None, help="Optional admin-managed, read-only cache root or database- and configuration-specific cache directory.")
     parser.add_argument("--user-cache-root", type=Path, required=True, help="User cache root or database- and configuration-specific cache directory with read and write access. Prioritised over --ro_cache_root.")
     parser.add_argument("--cluster-method", required=True, help="Clustering methodology in the format <distance_type>-<algorithm>.")
-    parser.add_argument("--representatives", type=int, required=True, help="Representative cap for this run.")
+    parser.add_argument("--representatives", type=int, required=True, help="Number of representatives at which clusters were capped at for this run.")
     parser.add_argument("--db", type=str, required=True, help="Identifier of the database from which the genomes were selected.")
     parser.add_argument("--out", type=Path, default=Path("cache_config.json"), help="Output cache config JSON.")
     return parser.parse_args()
