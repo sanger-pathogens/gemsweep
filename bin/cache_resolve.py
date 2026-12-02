@@ -33,6 +33,7 @@ so one root can hold several database releases side by side:
         escherichia_coli/
           references.txt
           groups.txt
+          escherichia_coli_reference_clusters.csv
   gtdb_full_r232/
     ani-louvain_20_reps/
       ...
