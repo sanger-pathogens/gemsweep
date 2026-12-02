@@ -1,10 +1,14 @@
-// calls check_cache.py to create or validate a config-specific cache directory, write cache metadata, and emit cache_config.json.
-process CHECK_CACHE {
+// TODO: cache reolve and lookup could be done in one process since its already bottlenecked - would save a lot of nf file creation for rich metagenomic samples
+process CACHE_RESOLVE {
     label 'cpu_1'
     label 'mem_4'
     label 'time_queue_from_small'
 
-    container 'quay.io/sangerpathogens/pandas:2.2.1'
+    container 'quay.io/sangerpathogens/pandas:2.2.1' // TODO: unecessary container, only need py3
+
+    input:
+    val(user_cache_dir)
+    val(ro_cache_dir)     // '' when no read-only cache is configured
 
     output:
     path("cache_config.json"), emit: config
@@ -18,10 +22,13 @@ process CHECK_CACHE {
     }
 
     def sylph_db_name = file(params.sylph_db).baseName
+    def ro_cache_arg = params.read_only_cache_dir ? "--ro-cache-root '${params.read_only_cache_dir}'" : ""
+
 
     """
-    ${projectDir}/bin/check_cache.py \\
-        --cache-root '${params.cache_dir}' \\
+    ${projectDir}/bin/cache_resolve.py \\
+        ${ro_cache_arg} \\
+        --user-cache-root '${params.cache_dir}' \\
         --cluster-method '${cluster_method}' \\
         --representatives '${params.representatives}' \\
         --db '${sylph_db_name}' \\
@@ -38,15 +45,15 @@ process CACHE_LOOKUP {
     label 'mem_4'
     label 'time_queue_from_small'
 
-    container 'quay.io/sangerpathogens/pandas:2.2.1'
+    container 'quay.io/sangerpathogens/pandas:2.2.1' // TODO: unecessary container, only need py3
 
     input:
     tuple val(meta), path(refs_file)
     path(cache_config)
 
     output:
-    tuple val(meta), path("cache_hits.tsv"), path(refs_file), optional: true, emit: hits
-    tuple val(meta), path("cache_miss.tsv"), path(refs_file), optional: true, emit: misses
+    tuple val(meta), path("cache_hits.tsv"), optional: true, emit: hits
+    tuple val(meta), path("cache_miss.tsv"), optional: true, emit: misses
 
     script:
     """
@@ -57,13 +64,13 @@ process CACHE_LOOKUP {
     """
 }
 
-process WRITE_CACHE_ENTRY {
+process CACHE_WRITE {
     tag "${meta.ID}"
     label 'cpu_1'
     label 'mem_4'
     label 'time_queue_from_small'
 
-    container 'quay.io/sangerpathogens/pandas:2.2.1'
+    container 'quay.io/sangerpathogens/pandas:2.2.1' // TODO: unecessary container, only need py3
 
     input:
     tuple val(meta), path(refs_file), path(groups_file), path(reference_clusters)
@@ -71,7 +78,7 @@ process WRITE_CACHE_ENTRY {
 
     script:
     """
-    ${projectDir}/bin/write_cache_entry.py \\
+    ${projectDir}/bin/cache_write.py \\
         --species '${meta.ID}' \\
         --refs '${refs_file}' \\
         --groups '${groups_file}' \\

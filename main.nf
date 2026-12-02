@@ -25,9 +25,8 @@ def printHelp() {
     IMPORT MODULES/SUBWORKFLOWS
 ========================================================================================
 */
-include { CHECK_CACHE;
-          CACHE_LOOKUP;
-          WRITE_CACHE_ENTRY     } from './modules/cache.nf'
+
+include { CACHE_WRITE           } from './modules/cache.nf'
 include { PREP_REFS;
           ORDER_GROUPS          } from './modules/poppunk.nf'
 include { COMBINE_REFS          } from './modules/helper_processes.nf'
@@ -38,6 +37,7 @@ include { COMBINE_REFS          } from './modules/helper_processes.nf'
 include { MIXED_INPUT             } from './assorted-sub-workflows/mixed_input/mixed_input.nf'
 include { SYLPH_REF_SELECTION     } from './assorted-sub-workflows/sylph_refset/sylph_refset.nf'
 include { REFINE_REFS             } from './subworkflows/refine_refs.nf'
+include { READ_CACHE              } from './subworkflows/read_cache.nf'
 include { VALIDATE_PREBUILT_INPUT } from './subworkflows/validate_prebuilt_input.nf'
 include { CLUSTER_REFS            } from './subworkflows/cluster.nf'
 include { BUILD_INDEX             } from './subworkflows/build_index.nf'
@@ -98,21 +98,10 @@ workflow {
 
         // If cache dir provided check for relevant cached species references
         if (params.cache_dir) {
-            CHECK_CACHE()
-            cache_config_ch = CHECK_CACHE.out.config.first() // TODO: check - is check_cache generating this config or reading it?
-            CACHE_LOOKUP(sylph_refs_ch, cache_config_ch) // TODO: change very similar process names
-
-            // Organise cached references
-            CACHE_LOOKUP.out.hits
-            | map { meta, cache_hits_tsv, refs_file -> cache_hits_tsv }
-            | splitCsv(header: true, sep: '\t')
-            | map { row -> tuple([ID: row.species_id], file(row.cached_ref_groups)) }
-            | set { cached_ref_group_files_ch }
-
-            // Organise (uncached) candidate references requiring clustering and refinement
-            CACHE_LOOKUP.out.misses
-            | map { meta, cache_miss_tsv, sylph_refs -> tuple(meta, sylph_refs) }
-            | set { candidate_refs_ch }
+            READ_CACHE(sylph_refs_ch)
+            cached_ref_group_files_ch = READ_CACHE.out.cache_hits
+            candidate_refs_ch = READ_CACHE.out.cache_misses
+            cache_config_ch = READ_CACHE.out.config
 
         } else {
             // Without a set cache dir all continue as candidate references to clustering and refinement
@@ -140,7 +129,7 @@ workflow {
             | join(REFINE_REFS.out.rep_refs_and_groups)
             | set { generated_cache_entries_ch }
             
-            WRITE_CACHE_ENTRY(generated_cache_entries_ch, cache_config_ch)
+            CACHE_WRITE(generated_cache_entries_ch, cache_config_ch)
         }
 
         // Mix cached and generated species refs
