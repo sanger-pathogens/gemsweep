@@ -119,9 +119,6 @@
     }
   },
   "overwrite_param": {
-    "sylph_query_mem":{
-        "default": "120",
-        "help_text": "Amount of memory (in GB) to allocate for sylph query process initial run (doubles upon retry)."
-    }
+    "none": {}
   }
 }
