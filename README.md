@@ -279,6 +279,7 @@ mkdir mGEMs_bins_manifest
 | `--ani_threshold`     | `float`   | `0.02`                 | Maximum ANI distance for clustering (0.02 clusters genomes sharing >98% ANI similarity).                                                                    |
 | `--cluster_algorithm` | `string`  | `connected_components` | Community-finding algorithm. Options: `connected_components`, `leiden`, `louvain`, `walktrap`, `fastgreedy`, `label_propagation`, `infomap`, `eigenvector`. |
 | `--cluster_strict`    | `boolean` | `false`                | Fail early if all genomes form a single cluster or are all singletons.                                                                                      |
+| `--sketchlib_cluster_mem` | `int` | `8`                    | Memory (GB) to request for sketchlib clustering step.                                                                                                       |
 
 ---
 
@@ -318,6 +319,7 @@ mkdir mGEMs_bins_manifest
 | `--sylph_db`            | `path`    | `/data/pam/software/sylph/gtdb_full_r226.syldb`          | Pre-built Sylph database (`.syldb`).                                                                                                 |
 | `--sylph_tax_metadata`  | `path`    | `/data/pam/software/sylph-tax/v1/gtdb_r226_metadata.tsv` | Sylph-tax metadata TSV.                                                                                                              |
 | `--sylph_k`             | `integer` | `31`                                                     | K-mer size for Sylph sketching. Options: `21`, `31`.                                                                                 |
+| `sylph_query_mem`       | `int`     | `120`                                                    | Amount of memory (in GB) to allocate for sylph query process initial run (doubles upon retry).                                       |
 | `--sylph_min_ani`       | `float`   | `95`                                                     | Minimum ANI threshold for Sylph candidate selection.                                                                                 |
 | `--sylph_min_cov`       | `float`   | `0.01`                                                   | Minimum coverage threshold for Sylph candidate selection.                                                                            |
 | `--taxonomic_rank`      | `string`  | `species`                                                | Taxonomic rank by which to group references. Options: `domain`, `kingdom`, `phylum`, `class`, `order`, `family`, `genus`, `species`. |

@@ -1,7 +1,7 @@
 process SKETCHLIB_SKETCH {
     label 'cpu_4'
     label 'mem_1'
-    label 'time_queue_from_small'
+    label 'time_queue_from_normal'
     tag "${meta.ID}"
 
     container 'quay.io/sangerpathogens/pp-sketchlib-python:2.1.5-c1'
@@ -32,8 +32,8 @@ process SKETCHLIB_SKETCH {
 
 process SKETCHLIB_CLUSTER {
     label 'cpu_4'
-    label 'mem_8'
-    label 'time_12'
+    label "mem_${params.sketchlib_cluster_mem}"
+    label 'time_queue_from_normal'
     tag "${meta.ID}"
 
     container 'quay.io/sangerpathogens/pp-sketchlib-python:2.1.5-c1'
