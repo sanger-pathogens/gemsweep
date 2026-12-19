@@ -1,6 +1,6 @@
 process SKETCHLIB_SKETCH {
     label 'cpu_4'
-    label 'mem_1'
+    label "mem_${params.sketchlib_sketch_mem}"
     label 'time_queue_from_normal'
     tag "${meta.ID}"
 

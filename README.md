@@ -279,7 +279,8 @@ mkdir mGEMs_bins_manifest
 | `--ani_threshold`     | `float`   | `0.02`                 | Maximum ANI distance for clustering (0.02 clusters genomes sharing >98% ANI similarity).                                                                    |
 | `--cluster_algorithm` | `string`  | `connected_components` | Community-finding algorithm. Options: `connected_components`, `leiden`, `louvain`, `walktrap`, `fastgreedy`, `label_propagation`, `infomap`, `eigenvector`. |
 | `--cluster_strict`    | `boolean` | `false`                | Fail early if all genomes form a single cluster or are all singletons.                                                                                      |
-| `--sketchlib_cluster_mem` | `int` | `8`                    | Memory (GB) to request for sketchlib clustering step.                                                                                                       |
+| `--sketchlib_sketch_mem` | `int` | `1`                    | Memory (GB) to request initially for sketchlib sketching step.                                                                                                       |
+| `--sketchlib_cluster_mem` | `int` | `8`                    | Memory (GB) to request initially for sketchlib clustering step.                                                                                                       |
 
 ---
 

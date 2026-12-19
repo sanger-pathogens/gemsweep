@@ -78,9 +78,13 @@
         "default": "false",
         "help_text": "Fail early if all genomes form a single cluster, or each genome is a singleton."
       },
+      "sketchlib_sketch_mem": {
+        "default": "1",
+        "help_text": "Memory (GB) to request initially for sketchlib sketching step."
+      },
       "sketchlib_cluster_mem": {
         "default": "8",
-        "help_text": "Memory (GB) to request for sketchlib clustering step."
+        "help_text": "Memory (GB) to request initially for sketchlib clustering step."
       }
     },
     "Pseudoalignment options": {
